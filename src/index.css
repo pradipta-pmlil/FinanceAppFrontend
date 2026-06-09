@@ -1,0 +1,180 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* ======================================================== */
+    /* ☁️ MODERATE LIGHT MODE (EYE COMFORT / SOFT SLATE) ☁️ */
+    /* ======================================================== */
+
+    /* BACKGROUND: A soothing, soft silver-grey (Not white, not dark) */
+    /* This reduces screen glare significantly */
+    --background: 220 14% 92%;  
+    --foreground: 222 47% 11%;
+
+    /* CARDS: Off-white / Very light grey */
+    /* Instead of 100% white, we use 98% to stop the "eye burn" */
+    --card: 220 14% 97%;
+    --card-foreground: 222 47% 11%;
+
+    --popover: 220 14% 97%;
+    --popover-foreground: 222 47% 11%;
+
+    /* PRIMARY: Your existing Purple (Unchanged) */
+    --primary: 217 91% 60%;
+    --primary-foreground: 0 0% 100%;
+
+    /* SECONDARY: Slightly darker than cards for buttons/inputs */
+    --secondary: 220 14% 90%;
+    --secondary-foreground: 222 47% 11%;
+
+    --muted: 220 14% 88%;
+    --muted-foreground: 215 16% 40%;
+
+    --accent: 220 14% 94%;
+    --accent-foreground: 222 47% 11%;
+
+    /* STATUS COLORS (Slightly dimmed for comfort) */
+    --success: 160 84% 39%;
+    --success-foreground: 0 0% 100%;
+
+    --warning: 35 90% 50%;
+    --warning-foreground: 35 90% 15%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* BORDERS: Soft grey to match the new background */
+    --border: 220 13% 85%;
+    --input: 220 13% 85%;
+    --ring: 217 91% 60%;
+
+    --radius: 0.75rem;
+
+    /* SIDEBAR (Kept Dark) */
+    --sidebar-background: 222 47% 11%;
+    --sidebar-foreground: 210 40% 98%;
+    --sidebar-primary: 217 91% 60%;
+    --sidebar-border: 222 47% 18%;
+    --sidebar-muted: 215 16% 45%;
+  }
+
+  .dark {
+    /* ===== DARK MODE (Standard) ===== */
+    --background: 222 47% 6%;
+    --foreground: 210 20% 96%;
+
+    --card: 222 47% 10%;
+    --card-foreground: 210 20% 96%;
+
+    --popover: 222 47% 10%;
+    --popover-foreground: 210 20% 96%;
+
+    --primary: 217 91% 60%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 217 19% 27%;
+    --secondary-foreground: 210 20% 96%;
+
+    --muted: 217 19% 27%;
+    --muted-foreground: 215 20% 65%;
+
+    --accent: 217 19% 27%;
+    --accent-foreground: 210 20% 96%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 20% 96%;
+
+    --border: 217 19% 27%;
+    --input: 217 19% 27%;
+    --ring: 217 91% 60%;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  /* Custom Scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: hsl(217 91% 60% / 0.35);
+    border-radius: 999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(217 91% 60% / 0.55);
+  }
+}
+
+@layer components {
+  /* STATUS BADGES */
+  .status-approved {
+    @apply bg-success/15 text-success border border-success/20;
+  }
+
+  .status-pending {
+    @apply bg-warning/15 text-warning border border-warning/20;
+  }
+
+  .status-draft {
+    @apply bg-muted text-muted-foreground border border-border;
+  }
+
+  .status-rejected {
+    @apply bg-destructive/15 text-destructive border border-destructive/20;
+  }
+
+  /* CARD STYLING */
+  /* Softer shadow for the moderate theme */
+  .card-hover {
+    @apply transition-all duration-300
+           hover:shadow-md hover:shadow-primary/5
+           hover:-translate-y-0.5 border border-border;
+  }
+
+  /* TABLE ROW */
+  .table-row-hover {
+    @apply transition-colors hover:bg-black/5 cursor-pointer;
+  }
+
+  .gradient-bg {
+    background: hsl(var(--background));
+  }
+
+  /* Adjusted Glass Card for Moderate Theme */
+  .glass-card {
+    @apply bg-card/80 backdrop-blur-md border border-white/40 shadow-sm;
+  }
+}
+
+@layer utilities {
+  .animate-fade-in {
+    animation: fadeIn 0.35s ease-out;
+  }
+
+  .animate-slide-up {
+    animation: slideUp 0.35s ease-out;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
